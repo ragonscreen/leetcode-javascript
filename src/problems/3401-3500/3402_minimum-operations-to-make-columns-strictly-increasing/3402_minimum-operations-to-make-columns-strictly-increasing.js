@@ -30,7 +30,7 @@
  * Approach: Greedy
  * Time Complexity: O(n * m)
  * Space Complexity: O(1)
- * `n` = `grid.length`, `m` = `grid[0].length`
+ * `n` = `grid.length`, `m` = `grid[i].length`
  *
  * @param {number[][]} grid
  * @returns {number}
