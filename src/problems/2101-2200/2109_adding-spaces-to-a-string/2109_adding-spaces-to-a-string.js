@@ -4,7 +4,7 @@
  * Link: https://leetcode.com/problems/adding-spaces-to-a-string/
  * Category: Algorithms
  * Difficulty: Medium
- * Date: 2026-04-08
+ * Date: 2026-04-08 (Updated: 2026-12-11)
  * Author: ragonscreen (https://github.com/ragonscreen/)
  *
  * Topics:
@@ -22,21 +22,22 @@
  */
 
 /**
- * Approach: Simulation [Optimal]
+ * Approach: Simulation
  * Time Complexity: O(n + m)
  * Space Complexity: O(1) auxiliary, O(n + m) total
- * `n` = length of `s`, `m` = length of `spaces`
+ * `n` = `s.length`, `m` = `spaces.length`
  *
  * @param {string} s
  * @param {number[]} spaces
  * @returns {string}
  */
 const addSpaces = (s, spaces) => {
-        const res = new Array(spaces.length + 1);
+        const n = spaces.length;
+        const res = new Array(n + 1).fill('');
 
-        for (let i = 0; i <= spaces.length; i++) {
-                res[i] = s.slice(spaces[i - 1], spaces[i]);
-        }
+        for (let i = 0; i < n; ++i) res[i] = s.slice(spaces[i - 1], spaces[i]);
+
+        res[n] = s.slice(spaces[n - 1]);
 
         return res.join(' ');
 };
@@ -45,7 +46,7 @@ const addSpaces = (s, spaces) => {
  * Approach: Two Pointers
  * Time Complexity: O(n + m)
  * Space Complexity: O(1) auxiliary, O(n + m) total
- * `n` = length of `s`, `m` = length of `spaces`
+ * `n` = `s.length`, `m` = `spaces.length`
  *
  * @param {string} s
  * @param {number[]} spaces
@@ -54,10 +55,10 @@ const addSpaces = (s, spaces) => {
 const addSpaces1 = (s, spaces) => {
         let res = '';
 
-        for (let i = 0, j = 0; i < s.length; i++) {
+        for (let i = 0, j = 0; i < s.length; ++i) {
                 if (i === spaces[j]) {
                         res += ' ';
-                        j++;
+                        ++j;
                 }
 
                 res += s[i];
