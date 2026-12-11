@@ -4,7 +4,7 @@
  * Link: https://leetcode.com/problems/number-of-sub-arrays-with-odd-sum/
  * Category: Algorithms
  * Difficulty: Medium
- * Date: 2026-04-02 (Updated: 2026-12-15)
+ * Date: 2026-04-02 (Updated: 2026-12-11)
  * Author: ragonscreen (https://github.com/ragonscreen/)
  *
  * Topics:
