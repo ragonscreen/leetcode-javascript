@@ -44,7 +44,8 @@ const arrayChange = (nums, operations) => {
         for (let i = 0; i < nums.length; ++i) MP[nums[i]] = i;
 
         for (let i = 0; i < operations.length; ++i) {
-                const [u, v] = operations[i];
+                const u = operations[i][0];
+                const v = operations[i][1];
                 const idx = MP[u];
                 MP[v] = idx;
                 nums[idx] = v;
