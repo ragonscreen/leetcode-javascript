@@ -27,7 +27,7 @@ describe('arrayChange', () => {
         test.each(structuredClone(testcases))(
                 'arrayChange($nums, $operations) -> $expected',
                 ({ nums, operations, expected }) => {
-                        expect(arrayChange(nums, operations)).toStrictEqual(expected);
+                        expect([...arrayChange(nums, operations)]).toStrictEqual(expected);
                 },
         );
 });

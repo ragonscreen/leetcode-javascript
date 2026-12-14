@@ -4,7 +4,7 @@
  * Link: https://leetcode.com/problems/replace-elements-in-an-array/
  * Category: Algorithms
  * Difficulty: Medium
- * Date: 2026-03-09
+ * Date: 2026-03-09 (Updated: 2026-12-14)
  * Author: ragonscreen (https://github.com/ragonscreen/)
  *
  * Topics:
@@ -12,6 +12,8 @@
  * - Array (topic_5)
  * - Hash Table (topic_6)
  * - Simulation (topic_61055)
+ * - Staff (position_staff)
+ * - Weekly Contest 296 (contest_weekly-contest-296)
  *
  * Stats:
  *
@@ -23,36 +25,32 @@
  *
  * - find-all-numbers-disappeared-in-an-array (Easy)
  * - maximum-number-of-integers-to-choose-from-a-range-i (Medium)
- * - maximum-number-of-integers-to-choose-from-a-range-ii (Medium)
+ * - maximum-number-of-integers-to-choose-from-a-range-ii (Medium) (Premium)
  */
 
 /**
- * Approach: Hash Map
- * Time Complexity: O(n + m)
- * Space Complexity: O(n)
- * `n` = length of `nums`, `m` = length of `operations`
+ * Approach: Simulation
+ * Time Complexity: O(n + q)
+ * Space Complexity: O(1) auxiliary, O(n) total
+ * `n` = `nums.length`, `q` = `operations.length`
  *
  * @param {number[]} nums
  * @param {number[][]} operations
  * @returns {number[]}
  */
 const arrayChange = (nums, operations) => {
-        const map = new Map();
+        const MP = new Uint32Array(1e6 + 1);
 
-        for (let i = 0; i < nums.length; i++) {
-                map.set(nums[i], i);
+        for (let i = 0; i < nums.length; ++i) MP[nums[i]] = i;
+
+        for (let i = 0; i < operations.length; ++i) {
+                const [u, v] = operations[i];
+                const idx = MP[u];
+                MP[v] = idx;
+                nums[idx] = v;
         }
 
-        const res = [...nums];
-
-        for (const [num, newNum] of operations) {
-                const idx = map.get(num);
-                res[idx] = newNum;
-                map.delete(num);
-                map.set(newNum, idx);
-        }
-
-        return res;
+        return nums;
 };
 
 export { arrayChange };
